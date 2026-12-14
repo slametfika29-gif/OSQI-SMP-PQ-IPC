@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSQI - SMP PQ IPC ISLAMIC BOARDING SCHOOL v5.1</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#eaf5ec;color:#123d22}
+header{background:linear-gradient(135deg,#004d25 0%,#00a651 45%,#FFD700 100%);color:white;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 25px rgba(0,80,0,.35);position:sticky;top:0;z-index:10}
+header img{width:70px;height:70px;border-radius:50%;background:white;object-fit:cover;border:3px solid #FFD700}
+header h1{margin:0;font-size:20px;line-height:1.2;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+header p{margin:2px 0 0;font-size:13px;opacity:.95}
+.layout{display:flex;min-height:100vh}
+aside{width:260px;background:linear-gradient(180deg,#0a5c2e,#063d1f);color:white;padding:16px;flex-shrink:0}
+aside button{width:100%;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;padding:11px 12px;margin:5px 0;border-radius:12px;cursor:pointer;font-weight:600}
+aside button:hover{background:#FFD700;color:#063d1f}
+main{flex:1;padding:18px}
+.card{background:white;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.12);border-top:6px solid #00a651}
+.card h2{margin-top:0;color:#006400}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid #c8e6c9;border-radius:10px;margin:6px 0}
+.btn{background:linear-gradient(135deg,#006400,#00a651);color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;margin:3px}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#FFA000);color:#063d1f}
+.btn-red{background:#c62828;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ddd;padding:9px;text-align:left;font-size:14px}
+th{background:#006400;color:white}
+.hidden{display:none}
+.badge{background:#FFD700;color:#063d1f;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.kop-preview{border:2px solid #006400;border-radius:14px;padding:16px;text-align:center;background:#fff}
+.kop-preview img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+@media(max-width:768px){.layout{flex-direction:column}aside{width:100%}header h1{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <img id="logoImg" src="logo.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Logo_NU.png/200px-Logo_NU.png'">
+  <div><h1 id="namaSekolahHeader">SMP PQ IPC<br>ISLAMIC BOARDING SCHOOL</h1><p>OSQI - Organisasi Santri Al-Qur'an Insan Pratama Cendikia • v5.1</p><span class="badge" id="roleBadge">Tamu</span></div>
+  <div style="margin-left:auto"><button class="btn btn-gold" onclick="showPage('login')">🔑 Login</button><button class="btn btn-red" onclick="logout()">Logout</button></div>
+</header>
+
+<div class="layout">
+<aside>
+<b>📋 MENU UTAMA</b>
+<button onclick="showPage('dashboard')">🏠 Dashboard</button>
+<button onclick="showPage('visi')">🎯 Visi & Misi</button>
+<button onclick="showPage('profil')">🏫 Profil Sekolah</button>
+<button onclick="showPage('struktur')">👥 Struktur Pengurus OSQI</button>
+<button onclick="showPage('sk')">📜 SK Pengurus & SK Penetapan</button>
+<button onclick="showPage('kop')">🧾 Kop Surat / Edit Kop</button>
+<button onclick="showPage('berita')">📝 Berita Acara</button>
+<button onclick="showPage('bidang')">🧩 Bidang & Tugas</button>
+<button onclick="showPage('diskusi')">💬 Diskusi</button>
+<button onclick="showPage('kegiatan')">📸 Upload Kegiatan</button>
+<button onclick="showPage('proker')">📅 Program Kerja</button>
+<button onclick="showPage('pengumuman')">📢 Pengumuman</button>
+<hr>
+<button onclick="downloadWord()">⬇️ Unduh Word</button>
+<button onclick="downloadExcel()">⬇️ Unduh Excel</button>
+<button onclick="downloadPDF()">⬇️ Unduh PDF</button>
+</aside>
+
+<main>
+<div id="page-dashboard" class="card"><h2>🏠 Dashboard OSQI</h2><p>Selamat datang di Web Resmi OSQI SMP PQ IPC Islamic Boarding School.</p><div class="grid"><div class="card" style="text-align:center"><h1>24</h1><p>Anggota</p></div><div class="card" style="text-align:center"><h1>12</h1><p>Kegiatan</p></div><div class="card" style="text-align:center"><h1>8</h1><p>Bidang</p></div><div class="card" style="text-align:center"><h1>18</h1><p>Proker</p></div></div><h3>📢 Pengumuman Terbaru</h3><div id="listPengumuman">Belum ada pengumuman.</div></div>
+
+<div id="page-visi" class="card hidden"><h2>🎯 Visi & Misi</h2><textarea id="visiText" rows="6">VISI: Terwujudnya Santri Al-Qur'an yang berakhlakul karimah, cerdas, dan cinta tanah air.
+MISI: 1. Meningkatkan hafalan & pemahaman Al-Qur'an 2. Mengembangkan kepemimpinan santri 3. Menumbuhkan kreativitas dan kemandirian</textarea><br><button class="btn" onclick="simpanTeks('visiText','visi')">💾 Simpan</button><button class="btn btn-gold" onclick="document.getElementById('visiText').focus()">✏️ Edit</button></div>
+
+<div id="page-profil" class="card hidden"><h2>🏫 Profil Sekolah</h2><input id="profilNama" value="SMP PQ IPC ISLAMIC BOARDING SCHOOL"><textarea id="profilIsi" rows="6">Sekolah Islam Boarding yang fokus pada tahfidz Al-Qur'an, karakter, dan prestasi akademik.</textarea><button class="btn" onclick="simpanTeks('profilIsi','profil')">💾 Simpan Profil</button></div>
+
+<div id="page-struktur" class="card hidden"><h2>👥 Struktur Pengurus OSQI</h2><input id="namaPengurus" placeholder="Nama Pengurus"><select id="jabatanPengurus"><option>Pembina OSQI</option><option>Ketua OSQI</option><option>Wakil Ketua</option><option>Sekretaris</option><option>Bendahara</option><option>Anggota Bidang</option></select><button class="btn" onclick="tambahPengurus()">➕ Tambah</button><table><thead><tr><th>Nama</th><th>Jabatan</th><th>Aksi</th></tr></thead><tbody id="tabelPengurus"></tbody></table></div>
+
+<!-- SK BISA EDIT HAPUS SIMPAN -->
+<div id="page-sk" class="card hidden">
+<h2>📜 SK Pengurus & SK Penetapan - Bisa Edit / Hapus / Simpan</h2>
+<input id="noSK" placeholder="Nomor SK, contoh: 001/SK/OSQI/2026">
+<input id="judulSK" placeholder="Judul SK, contoh: SK Pengurus OSQI Periode 2025/2026">
+<input type="date" id="tglSK">
+<textarea id="isiSK" rows="5" placeholder="Isi SK / Menimbang / Mengingat / Memutuskan..."></textarea>
+<input type="file" id="fileSK">
+<button class="btn" onclick="tambahSK()">💾 Simpan SK</button>
+<button class="btn btn-gold" onclick="resetFormSK()">🔄 Form Baru</button>
+<table><thead><tr><th>No SK</th><th>Judul</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="tabelSK"></tbody></table>
+<div id="detailSK"></div>
+</div>
+
+<!-- KOP BISA EDIT -->
+<div id="page-kop" class="card hidden">
+<h2>🧾 Kop Surat - Bisa Edit & Simpan</h2>
+<p>Edit di bawah ini, lalu klik Simpan. Kop ini akan dipakai di semua SK & Berita Acara.</p>
+<input id="kopNama" value="SMP PQ IPC ISLAMIC BOARDING SCHOOL">
+<input id="kopOrg" value="ORGANISASI SANTRI AL-QUR'AN INSAN PRATAMA CENDIKIA (OSQI)">
+<input id="kopAlamat" value="Jl. Pendidikan No. 1, Mesuji, Lampung | Telp: 08xx-xxxx-xxxx | Email: osqi@smp-pqipc.sch.id">
+<label>Upload Logo Baru: <input type="file" accept="image/*" onchange="gantiLogo(event)"></label>
+<button class="btn" onclick="simpanKop()">💾 Simpan Kop</button>
+<h3>Preview Kop:</h3>
+<div class="kop-preview">
+<img id="kopLogoPreview" src="logo.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Logo_NU.png/200px-Logo_NU.png'">
+<h2 id="kopNamaPreview" style="margin:5px 0;color:#004d25">SMP PQ IPC ISLAMIC BOARDING SCHOOL</h2>
+<p id="kopOrgPreview" style="margin:0;font-weight:700">ORGANISASI SANTRI AL-QUR'AN INSAN PRATAMA CENDIKIA (OSQI)</p>
+<p id="kopAlamatPreview" style="margin:5px 0;font-size:13px">Jl. Pendidikan No. 1, Mesuji, Lampung | Telp: 08xx-xxxx-xxxx</p><hr style="border:2px solid #FFD700">
+</div>
+</div>
+
+<div id="page-berita" class="card hidden"><h2>📝 Berita Acara</h2><input id="judulBA" placeholder="Judul Rapat"><textarea id="isiBA"></textarea><button class="btn" onclick="tambahBA()">💾 Simpan Berita Acara</button><div id="listBA"></div></div>
+<div id="page-bidang" class="card hidden"><h2>🧩 Bidang & Tugas</h2><div class="grid" id="gridBidang"></div><div id="detailBidang" class="card">Klik bidang untuk lihat tugasnya.</div></div>
+<div id="page-diskusi" class="card hidden"><h2>💬 Diskusi</h2><input id="namaDiskusi" placeholder="Nama kamu"><textarea id="pesanDiskusi"></textarea><button class="btn" onclick="kirimDiskusi()">💬 Kirim</button><div id="listDiskusi"></div></div>
+<div id="page-kegiatan" class="card hidden"><h2>📸 Upload Kegiatan</h2><input id="judulKegiatan" placeholder="Nama Kegiatan"><input type="file" accept="image/*"><textarea id="descKegiatan"></textarea><button class="btn" onclick="tambahKegiatan()">⬆️ Upload</button><div id="listKegiatan" class="grid"></div></div>
+<div id="page-proker" class="card hidden"><h2>📅 Program Kerja</h2><select id="jenisProker"><option>Tahunan</option><option>Bulanan</option><option>Mingguan</option></select><input id="namaProker" placeholder="Nama Proker"><input type="date" id="tglProker"><button class="btn" onclick="tambahProker()">➕ Tambah</button><table><thead><tr><th>Jenis</th><th>Program</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="tabelProker"></tbody></table></div>
+<div id="page-pengumuman" class="card hidden"><h2>📢 Pengumuman</h2><input id="judulPengumuman" placeholder="Judul"><textarea id="isiPengumuman"></textarea><button class="btn" onclick="tambahPengumuman()">📢 Buat Pengumuman</button><div id="listPengumuman2"></div></div>
+<div id="page-login" class="card hidden"><h2>🔑 Login</h2><input id="user" placeholder="pembina / ketua / anggota"><input id="pass" type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="doLogin()">Masuk</button><p>pembina123 | ketua123 | anggota123<br>Link: ?role=pembina | ?role=ketua | ?role=anggota</p></div>
+</main>
+</div>
+
+<script>
+function showPage(id){document.querySelectorAll('main > div').forEach(d=>d.classList.add('hidden'));document.getElementById('page-'+id).classList.remove('hidden')}
+function simpanTeks(id,key){localStorage.setItem(key,document.getElementById(id).value);alert('Berhasil disimpan!')}
+function gantiLogo(e){let r=new FileReader();r.onload=()=>{document.getElementById('logoImg').src=r.result;document.getElementById('kopLogoPreview').src=r.result;localStorage.setItem('logo_osqi',r.result)};r.readAsDataURL(e.target.files[0])}
+if(localStorage.getItem('logo_osqi')){document.getElementById('logoImg').src=localStorage.getItem('logo_osqi');document.getElementById('kopLogoPreview').src=localStorage.getItem('logo_osqi')}
+// KOP
+function simpanKop(){let n=document.getElementById('kopNama').value,o=document.getElementById('kopOrg').value,a=document.getElementById('kopAlamat').value;localStorage.setItem('kop',JSON.stringify({n,o,a}));document.getElementById('kopNamaPreview').innerText=n;document.getElementById('kopOrgPreview').innerText=o;document.getElementById('kopAlamatPreview').innerText=a;document.getElementById('namaSekolahHeader').innerHTML=n;alert('Kop berhasil disimpan!')}
+let kopSaved=JSON.parse(localStorage.getItem('kop')||'null');if(kopSaved){document.getElementById('kopNama').value=kopSaved.n;document.getElementById('kopOrg').value=kopSaved.o;document.getElementById('kopAlamat').value=kopSaved.a;document.getElementById('kopNamaPreview').innerText=kopSaved.n;document.getElementById('kopOrgPreview').innerText=kopSaved.o;document.getElementById('kopAlamatPreview').innerText=kopSaved.a}
+// SK CRUD
+let listSK=JSON.parse(localStorage.getItem('sk_osqi')||'[]');let editIndex=-1;
+function renderSK(){let tb=document.getElementById('tabelSK');tb.innerHTML='';listSK.forEach((s,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${s.no}</td><td>${s.judul}</td><td>${s.tgl}</td><td><button class="btn btn-gold" onclick="editSK(${i})">Edit</button> <button class="btn btn-red" onclick="hapusSK(${i})">Hapus</button> <button class="btn" onclick="lihatSK(${i})">Lihat</button></td>`;tb.appendChild(tr)})}
+function tambahSK(){let no=document.getElementById('noSK').value,judul=document.getElementById('judulSK').value,tgl=document.getElementById('tglSK').value,isi=document.getElementById('isiSK').value;if(!no||!judul) return alert('Isi No SK & Judul dulu');let obj={no,judul,tgl,isi};if(editIndex>=0){listSK[editIndex]=obj;editIndex=-1;alert('SK berhasil di-update!')}else{listSK.push(obj);alert('SK berhasil disimpan!')}localStorage.setItem('sk_osqi',JSON.stringify(listSK));renderSK();resetFormSK()}
+function editSK(i){let s=listSK[i];document.getElementById('noSK').value=s.no;document.getElementById('judulSK').value=s.judul;document.getElementById('tglSK').value=s.tgl;document.getElementById('isiSK').value=s.isi;editIndex=i;showPage('sk');alert('Sekarang edit di form atas, lalu klik Simpan SK')}
+function hapusSK(i){if(confirm('Yakin hapus SK ini?')){listSK.splice(i,1);localStorage.setItem('sk_osqi',JSON.stringify(listSK));renderSK()}}
+function lihatSK(i){let s=listSK[i];let kop=JSON.parse(localStorage.getItem('kop')||'{"n":"SMP PQ IPC ISLAMIC BOARDING SCHOOL","o":"OSQI","a":"Mesuji, Lampung"}');document.getElementById('detailSK').innerHTML=`<div class="kop-preview"><h2>${kop.n}</h2><p><b>${kop.o}</b></p><p style="font-size:13px">${kop.a}</p><hr><h3>${s.judul}</h3><p>No: ${s.no} | Tanggal: ${s.tgl}</p><p style="text-align:left;white-space:pre-wrap">${s.isi}</p><button class="btn" onclick="window.print()">🖨️ Cetak / PDF</button></div>`}
+function resetFormSK(){document.getElementById('noSK').value='';document.getElementById('judulSK').value='';document.getElementById('isiSK').value='';editIndex=-1}
+renderSK();
+function doLogin(){let u=document.getElementById('user').value,p=document.getElementById('pass').value;let akun={pembina:'pembina123',ketua:'ketua123',anggota:'anggota123'};if(akun[u]===p){localStorage.setItem('role',u);document.getElementById('roleBadge').innerText=u.toUpperCase();alert('Selamat datang '+u);showPage('dashboard')}else alert('Password salah')}
+function logout(){localStorage.removeItem('role');document.getElementById('roleBadge').innerText='Tamu';showPage('login')}
+function tambahPengurus(){let n=document.getElementById('namaPengurus').value,j=document.getElementById('jabatanPengurus').value;let tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td>${j}</td><td><button class="btn btn-gold">Edit</button> <button class="btn btn-red" onclick="this.parentElement.parentElement.remove()">Hapus</button></td>`;document.getElementById('tabelPengurus').appendChild(tr)}
+function tambahBA(){let j=document.getElementById('judulBA').value,i=document.getElementById('isiBA').value;document.getElementById('listBA').innerHTML+=`<div class="card"><b>${j}</b><p>${i}</p><button class="btn btn-red" onclick="this.parentElement.remove()">Hapus</button></div>`}
+function kirimDiskusi(){let n=document.getElementById('namaDiskusi').value||'Anggota',p=document.getElementById('pesanDiskusi').value;document.getElementById('listDiskusi').innerHTML+=`<div style="background:#f1f8e9;padding:10px;border-radius:10px;margin:6px 0"><b>${n}:</b> ${p}</div>`}
+function tambahKegiatan(){let j=document.getElementById('judulKegiatan').value,d=document.getElementById('descKegiatan').value;document.getElementById('listKegiatan').innerHTML+=`<div class="card"><b>${j}</b><p>${d}</p><button class="btn btn-red" onclick="this.parentElement.remove()">Hapus</button></div>`}
+function tambahProker(){let j=document.getElementById('jenisProker').value,n=document.getElementById('namaProker').value,t=document.getElementById('tglProker').value;let tr=document.createElement('tr');tr.innerHTML=`<td>${j}</td><td>${n}</td><td>${t}</td><td><button class="btn btn-red" onclick="this.parentElement.parentElement.remove()">Hapus</button></td>`;document.getElementById('tabelProker').appendChild(tr)}
+function tambahPengumuman(){let j=document.getElementById('judulPengumuman').value,i=document.getElementById('isiPengumuman').value;let html=`<div class="card"><b>${j}</b><p>${i}</p></div>`;document.getElementById('listPengumuman').innerHTML+=html;document.getElementById('listPengumuman2').innerHTML+=html}
+let bidangData={"Bidang 1 - Tahfidz":"Mengelola hafalan, tasmi', dan halaqah Al-Qur'an.","Bidang 2 - Keagamaan":"PHBI, kajian, dan pembinaan akhlak santri.","Bidang 3 - Kepemimpinan":"LDKS dan pelatihan pemimpin santri.","Bidang 4 - Kreatifitas":"Seni, kaligrafi, dan kreativitas.","Bidang 5 - Olahraga":"Olahraga, kesehatan, dan turnamen.","Bidang 6 - Humas":"Media sosial & dokumentasi OSQI.","Bidang 7 - Kewirausahaan":"Bazaar & usaha santri.","Bidang 8 - Lingkungan":"Kebersihan pondok & penghijauan."};
+let grid=document.getElementById('gridBidang');for(let k in bidangData){let d=document.createElement('div');d.className='card';d.style.textAlign='center';d.innerHTML=`<b>${k}</b>`;d.onclick=()=>{document.getElementById('detailBidang').innerHTML=`<h3>${k}</h3><p>${bidangData[k]}</p><button class="btn btn-gold">Edit</button> <button class="btn">Simpan</button>`};grid.appendChild(d)}
+function downloadWord(){let b=new Blob([document.body.innerText],{type:'application/msword'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='osqi-v5.doc';a.click()}
+function downloadExcel(){let b=new Blob(["Menu,Isi\nSK,"+listSK.length+" SK"],{type:'application/vnd.ms-excel'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='osqi-v5.xls';a.click()}
+function downloadPDF(){window.print()}
+let param=new URLSearchParams(location.search).get('role');if(param) document.getElementById('roleBadge').innerText=param.toUpperCase();
+</script>
+</body>
+</html>
